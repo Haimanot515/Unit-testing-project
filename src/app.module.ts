@@ -16,6 +16,7 @@ import { LoggerMiddleware } from './common/middleware/logger.middleware';
 
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
+import { ProjectsModule } from './modules/projects/projects.module'; // 👈 ADD THIS
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { UsersModule } from './modules/users/users.module';
 
     AuthModule,
     UsersModule,
+    ProjectsModule, // 👈 REGISTERED HERE
   ],
 
   providers: [

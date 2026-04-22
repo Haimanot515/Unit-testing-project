@@ -5,7 +5,10 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   DeleteDateColumn,
+  OneToMany,
 } from 'typeorm';
+
+import { Project } from '../../projects/entities/project.entity';
 
 export enum UserRole {
   USER = 'user',
@@ -29,6 +32,10 @@ export class User {
     default: UserRole.USER,
   })
   role: UserRole;
+
+  // 👇 ADD THIS RELATION
+  @OneToMany(() => Project, (project) => project.owner)
+  projects: Project[];
 
   @CreateDateColumn()
   createdAt: Date;
